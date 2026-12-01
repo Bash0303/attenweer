@@ -57,10 +57,10 @@ export default function ParentResults() {
 
       {data && published && (
         <>
-          <div className="mt-6 mb-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 mb-6 grid gap-4 sm:grid-cols-2">
             <StatCard icon={FileText} label="Total Score" value={summary.totalScore} sub={`/ ${summary.count * 100}`} tone="navy" index={0} />
             <StatCard icon={Award} label="Average" value={`${summary.average}%`} sub={summary.grade ? `Grade ${summary.grade}` : 'no grade'} tone="emerald" index={1} />
-            <StatCard icon={Award} label="Position" value={summary.position ? `${summary.position}${summary.position === 1 ? 'st' : summary.position === 2 ? 'nd' : summary.position === 3 ? 'rd' : 'th'}` : 'N/A'} sub={`of ${summary.classSize} students`} tone="gold" index={2} />
+            {/* Position is intentionally hidden from the parent result view. */}
           </div>
 
           <ReportCard
@@ -71,6 +71,7 @@ export default function ParentResults() {
             summary={summary}
             schoolInfo={data.school}
             showActions={false}
+            showPosition={false}
           />
         </>
       )}

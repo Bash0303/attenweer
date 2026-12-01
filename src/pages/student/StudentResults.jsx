@@ -8,13 +8,6 @@ import StatCard from '../../components/ui/StatCard'
 import ReportCard from '../../components/report/ReportCard'
 import { student } from '../../services/api'
 
-const ordinal = (value) => {
-  if (!value) return ''
-  const remainder = value % 100
-  if (remainder >= 11 && remainder <= 13) return 'th'
-  return { 1: 'st', 2: 'nd', 3: 'rd' }[value % 10] || 'th'
-}
-
 export default function StudentResults() {
   const location = useLocation()
   const initial = location.state || {}
@@ -148,10 +141,10 @@ export default function StudentResults() {
 
           {published && (
             <div className="mt-6">
-              <div className="mb-6 grid gap-4 sm:grid-cols-3">
+              <div className="mb-6 grid gap-4 sm:grid-cols-2">
                 <StatCard icon={FileText} label="Total Score" value={summary.totalScore} sub={`/ ${summary.count * 100}`} tone="navy" index={0} />
                 <StatCard icon={Award} label="Average" value={`${summary.average}%`} sub={summary.grade ? `Grade ${summary.grade}` : 'No grade'} tone="emerald" index={1} />
-                <StatCard icon={Award} label="Position" value={summary.position ? `${summary.position}${ordinal(summary.position)}` : 'N/A'} sub={`of ${summary.classSize} students`} tone="gold" index={2} />
+                {/* Position is intentionally hidden from the student result view. */}
               </div>
 
               <ReportCard
@@ -162,6 +155,7 @@ export default function StudentResults() {
                 summary={summary}
                 schoolInfo={result.school}
                 showActions={false}
+                showPosition={false}
               />
 
               <Card className="mt-6 p-6">

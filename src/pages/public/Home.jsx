@@ -137,7 +137,7 @@ export default function Home() {
                 </div>
                 <div className="rounded-xl bg-white/5 p-3 text-xs">
                   <p className="text-cream-100/60">Session</p>
-                  <p className="mt-1 font-bold">{school.session} • {school.term}</p>
+                  <p className="mt-1 font-bold">2026/2027</p>
                   <p className="mt-2 text-cream-100/60">Portal Access</p>
                   <p className="mt-1 font-bold">Students • Parents • Staff</p>
                 </div>
@@ -359,7 +359,7 @@ export default function Home() {
                 <c.icon size={22} />
               </span>
               <h3 className="mt-4 font-bold text-navy-900">{c.label}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.value}</p>
+              <p className="mt-1 break-words text-sm leading-relaxed text-slate-600">{c.value}</p>
             </motion.div>
           ))}
         </div>
@@ -383,10 +383,10 @@ export default function Home() {
             <Link to="/register" className="inline-flex items-center gap-2 rounded-xl bg-navy-800 px-7 py-3 font-bold text-white shadow-lg shadow-navy-800/25 transition hover:bg-navy-900 active:scale-95">
               Register Now <ArrowRight size={18} />
             </Link>
-            <div className="inline-flex flex-wrap items-center justify-center gap-6 rounded-xl border border-navy-100 bg-white px-6 py-3 text-sm text-navy-800">
-              <span className="flex items-center gap-2"><Phone size={15} className="text-gold-600" /> {school.phones.join(' • ')}</span>
-              <span className="flex items-center gap-2"><Mail size={15} className="text-gold-600" /> {school.email}</span>
-              <span className="hidden items-center gap-2 md:flex"><MapPin size={15} className="text-gold-600" /> {school.location}</span>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 rounded-xl border border-navy-100 bg-white px-6 py-3 text-sm text-navy-800">
+              <span className="flex items-center gap-2 break-all"><Phone size={15} className="text-gold-600" /> {school.phones.join(' • ')}</span>
+              <span className="flex items-center gap-2 break-all"><Mail size={15} className="text-gold-600" /> {school.email}</span>
+              <span className="hidden items-center gap-2 break-words md:flex"><MapPin size={15} className="text-gold-600" /> {school.location}</span>
             </div>
           </div>
         </motion.div>

@@ -339,7 +339,6 @@ export default function AdminResults() {
 
     const body = scores.map((s) => `
       <tr>
-        <td>${s.position ?? ''}</td>
         <td>${s.studentName ?? s.studentId ?? ''}<br><span class="muted">${s.studentCode ?? ''}</span></td>
         <td>${s.ca1}</td>
         <td>${s.ca2}</td>
@@ -371,7 +370,7 @@ export default function AdminResults() {
           <h1>Attenweer Schools</h1>
           <h2>${preview.className} - ${preview.subject} - ${preview.term} ${preview.session ? `(${preview.session})` : ''}</h2>
           <table>
-            <thead><tr><th>Pos</th><th>Student</th><th>First CA</th><th>Second CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
+            <thead><tr><th>Student</th><th>First CA</th><th>Second CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
             <tbody>${body}</tbody>
           </table>
           <p class="footer">Printed from Attenweer Schools School Management System</p>
@@ -414,7 +413,7 @@ export default function AdminResults() {
             table { width: 100%; border-collapse: collapse; font-size: 12px; }
             th { background: #1f3a68; color: #fff; text-align: left; padding: 8px; }
             td { border-bottom: 1px solid #e2e8f0; padding: 7px 8px; }
-            .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+            .summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
             .summary div { background: #f4f6fb; border-radius: 10px; padding: 12px; font-size: 12px; }
             .summary span { display: block; color: #64748b; }
             .summary strong { font-size: 18px; }
@@ -437,7 +436,6 @@ export default function AdminResults() {
           <div class="summary">
             <div><span>Total Score</span><strong>${summary.totalScore} / ${summary.count * 100}</strong></div>
             <div><span>Average</span><strong>${summary.average}% (${summary.grade || '-'})</strong></div>
-            <div><span>Position</span><strong>${summary.position || 'N/A'} of ${summary.classSize || '-'}</strong></div>
           </div>
           <p class="footer">Printed from ${school.name || 'Attenweer Schools'} School Management System</p>
           <script>window.onload = () => { window.print(); }</script>
@@ -735,7 +733,7 @@ export default function AdminResults() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="flex items-center gap-2 font-bold text-navy-900"><Users size={18} className="text-navy-600" /> Compiled Approved Results</h3>
-            <p className="mt-1 text-xs text-slate-400">Select a class and term to see every student's approved subjects, total, average, grade and class position.</p>
+            <p className="mt-1 text-xs text-slate-400">Select a class and term to see every student's approved subjects, total, average and grade.</p>
           </div>
           <Badge color="emerald" dot>Approved only</Badge>
         </div>
@@ -777,7 +775,6 @@ export default function AdminResults() {
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead className="bg-navy-900 text-white">
                   <tr>
-                    <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wide">Pos</th>
                     <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wide">Student</th>
                     {compiledSubjects.map((subject) => <th key={subject.id} className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wide">{subject.name}</th>)}
                     <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wide">Total</th>
@@ -789,7 +786,6 @@ export default function AdminResults() {
                 <tbody className="divide-y divide-navy-50">
                   {compiledStudents.map((student) => (
                     <tr key={student.id} className={student.hasResults ? '' : 'bg-slate-50/60'}>
-                      <td className="px-3 py-2 font-bold text-navy-900">{student.summary.position ?? '-'}</td>
                       <td className="px-3 py-2">
                         <p className="font-semibold text-navy-900">{student.name}</p>
                         <p className="text-xs text-slate-400">{student.studentId}</p>
@@ -860,12 +856,11 @@ export default function AdminResults() {
               ) : scores.length ? (
                 <table className="w-full text-left text-sm">
                   <thead className="sticky top-0 bg-navy-900 text-white">
-                    <tr>{['Pos', 'Student', 'CA1', 'CA2', 'Exam', 'Total', 'Grade', 'Remark'].map((h) => <th key={h} className="whitespace-nowrap px-4 py-2.5 text-xs font-semibold uppercase tracking-wide">{h}</th>)}</tr>
+                    <tr>{['Student', 'CA1', 'CA2', 'Exam', 'Total', 'Grade', 'Remark'].map((h) => <th key={h} className="whitespace-nowrap px-4 py-2.5 text-xs font-semibold uppercase tracking-wide">{h}</th>)}</tr>
                   </thead>
                   <tbody className="divide-y divide-navy-50">
                     {scores.map((s) => (
                       <tr key={s.studentDbId || s.studentCode}>
-                        <td className="px-4 py-2 font-bold text-navy-900">{s.position}</td>
                         <td className="px-4 py-2 font-medium text-navy-900">{s.studentName || s.studentId}<span className="ml-1 text-xs text-slate-400">{s.studentCode}</span></td>
                         <td className="px-4 py-2 text-slate-600">{s.ca1}</td>
                         <td className="px-4 py-2 text-slate-600">{s.ca2}</td>
@@ -919,6 +914,7 @@ export default function AdminResults() {
               summary={selectedStudent.summary}
               schoolInfo={compiled.school}
               showActions={false}
+              showPosition={false}
             />
           </div>
         )}

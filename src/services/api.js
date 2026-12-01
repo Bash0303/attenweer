@@ -187,6 +187,8 @@ export const admin = {
   dashboard: () => api('/admin/dashboard'),
 
   students: (params) => api('/admin/students', { params }),
+  downloadStudentTemplate: (params) => downloadFile('/admin/students/template', { params }),
+  uploadStudents: (formData) => apiUpload('/admin/students/bulk-upload', formData),
   showStudent: (id) => api(`/admin/students/${id}`),
   createStudent: (body) => api('/admin/students', { method: 'POST', body }),
   updateStudent: (id, body) => api(`/admin/students/${id}`, { method: 'PUT', body }),

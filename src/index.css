@@ -51,6 +51,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/*
+ * Guard against accidental horizontal overflow (blank swipe space on mobile).
+ * `clip` prevents sideways scrolling without creating a scroll container,
+ * so the sticky header keeps working.
+ */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .refresh-theme-token {
   display: none;
 }

@@ -22,15 +22,15 @@ export default function SiteNav() {
     <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-navy-100">
       <div className="hidden bg-navy-950 text-cream-100 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs">
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5">
-              <Phone size={12} /> {school.phones.join(' • ')}
+          <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1">
+            <span className="inline-flex min-w-0 items-center gap-1.5 break-all">
+              <Phone size={12} className="shrink-0" /> {school.phones.join(' • ')}
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Mail size={12} /> {school.email}
+            <span className="inline-flex min-w-0 items-center gap-1.5 break-all">
+              <Mail size={12} className="shrink-0" /> {school.email}
             </span>
           </div>
-          <span className="font-arabic text-sm">{school.mottoArabic}</span>
+          <span className="shrink-0 font-arabic text-sm">{school.mottoArabic}</span>
         </div>
       </div>
 

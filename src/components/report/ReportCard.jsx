@@ -20,7 +20,7 @@ const ordinal = (value) => {
   return { 1: 'st', 2: 'nd', 3: 'rd' }[value % 10] || 'th'
 }
 
-const ReportCardInner = forwardRef(({ student, rows, term = school.term, session = school.session, summary, schoolInfo = school, teacherComment, principalComment, nextTerm }, ref) => {
+const ReportCardInner = forwardRef(({ student, rows, term = school.term, session = school.session, summary, schoolInfo = school, teacherComment, principalComment, nextTerm, showPosition = true }, ref) => {
   const computed = summary || {
     totalScore: rows.reduce((total, row) => total + Number(row.total || 0), 0),
     count: rows.length,
@@ -90,7 +90,7 @@ const ReportCardInner = forwardRef(({ student, rows, term = school.term, session
         </tbody>
       </table>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className={`mt-6 grid gap-4 ${showPosition ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         <div className="rounded-2xl bg-cream-100/70 p-4 text-sm">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Score</p>
           <p className="text-xl font-extrabold text-navy-900">{computed.totalScore}<span className="text-sm font-semibold text-slate-400"> / {computed.count * 100}</span></p>
@@ -99,10 +99,12 @@ const ReportCardInner = forwardRef(({ student, rows, term = school.term, session
           <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Average / Remark</p>
           <p className="text-xl font-extrabold text-navy-900">{computed.average}%</p>
         </div>
-        <div className="rounded-2xl bg-sky-50 p-4 text-sm">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Position</p>
-          <p className="text-xl font-extrabold text-navy-900">{computed.position ? `${computed.position}${ordinal(computed.position)}` : 'N/A'} <span className="text-sm text-slate-400">of {computed.classSize || '-'}</span></p>
-        </div>
+        {showPosition && (
+          <div className="rounded-2xl bg-sky-50 p-4 text-sm">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Position</p>
+            <p className="text-xl font-extrabold text-navy-900">{computed.position ? `${computed.position}${ordinal(computed.position)}` : 'N/A'} <span className="text-sm text-slate-400">of {computed.classSize || '-'}</span></p>
+          </div>
+        )}
       </div>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -123,7 +125,7 @@ const ReportCardInner = forwardRef(({ student, rows, term = school.term, session
 })
 ReportCardInner.displayName = 'ReportCard'
 
-export default function ReportCard({ student, rows, term, session, showActions = true, summary, schoolInfo, teacherComment, principalComment, nextTerm }) {
+export default function ReportCard({ student, rows, term, session, showActions = true, summary, schoolInfo, teacherComment, principalComment, nextTerm, showPosition = true }) {
   return (
     <div>
       {showActions && (
@@ -146,6 +148,7 @@ export default function ReportCard({ student, rows, term, session, showActions =
         teacherComment={teacherComment}
         principalComment={principalComment}
         nextTerm={nextTerm}
+        showPosition={showPosition}
       />
     </div>
   )
